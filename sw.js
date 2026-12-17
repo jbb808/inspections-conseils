@@ -12,9 +12,19 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  var url = new URL(e.request.url);
+  var page = e.request.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname);
+  if (page) {
+    // page : réseau d'abord (pour recevoir les mises à jour), cache si hors ligne
+    e.respondWith(fetch(e.request).then(function (resp) {
+      if (resp.ok) { var c2 = resp.clone(); caches.open(CACHE).then(function (c) { c.put('index.html', c2); }); }
+      return resp;
+    }).catch(function () { return caches.match('index.html'); }));
+    return;
+  }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (r) {
     return r || fetch(e.request).then(function (resp) {
-      if (resp.ok && new URL(e.request.url).origin === location.origin) {
+      if (resp.ok && url.origin === location.origin) {
         var copie = resp.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copie); });
       }
       return resp;

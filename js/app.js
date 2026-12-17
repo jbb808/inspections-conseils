@@ -1229,6 +1229,11 @@
   });
 
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    var avaitControleur = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').catch(function () { });
+    // une nouvelle version vient d'être installée : recharge une fois pour l'afficher
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (avaitControleur && !window.__recharge) { window.__recharge = true; toast('Mise à jour installée'); setTimeout(function () { location.reload(); }, 800); }
+    });
   }
 })();
