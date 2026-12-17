@@ -54,6 +54,19 @@ var CORE = (function () {
     return res;
   }
 
+  /* Taux par colonne (niveau) d'un volet : part des critères notés dans chaque colonne */
+  function tauxColonnes(notes, k) {
+    var arr = (notes && notes[k]) || [];
+    var n = k === 'C' ? R.CENSEUR.length : k === 'I' ? R.IPR_FLAT.length : R.AP.length;
+    var cpt = [0, 0, 0, 0, 0, 0], faits = 0;
+    for (var i = 0; i < n; i++) {
+      var v = arr[i];
+      if (v !== null && v !== undefined && v !== '') { cpt[v]++; faits++; }
+    }
+    return { nombres: cpt, faits: faits, taux: cpt.map(function (x) { return faits ? Math.round(x * 1000 / faits) / 10 : 0; }) };
+  }
+  function fmtTaux(t) { return String(t).replace('.', ',') + ' %'; }
+
   /* ---------- mise en lignes ---------- */
   // Nombre de caractères par ligne du bulletin selon la taille de police (demi-points Word)
   var CAPACITE = { 18: 128, 16: 144, 14: 164 };
@@ -167,7 +180,7 @@ var CORE = (function () {
 
   return {
     round2: round2, fmtNum: fmtNum, fmtDate: fmtDate, fmtDateLongue: fmtDateLongue, todayISO: todayISO,
-    totaux: totaux, wrapItems: wrapItems, miseEnPage: miseEnPage, CAPACITE: CAPACITE, LIGNES: LIGNES,
+    totaux: totaux, tauxColonnes: tauxColonnes, fmtTaux: fmtTaux, wrapItems: wrapItems, miseEnPage: miseEnPage, CAPACITE: CAPACITE, LIGNES: LIGNES,
     genObservations: genObservations, trimestreDe: trimestreDe
   };
 })();

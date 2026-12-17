@@ -134,6 +134,14 @@ var DOCGEN = (function () {
     var aucune = tot.nC + tot.nI + tot.nA === 0;
     map.TGLOB = aucune ? esc(D.TGLOB) : esc(C.fmtNum(tot.total));
     map.NOTE20 = aucune ? esc(D.NOTE20) : esc(C.fmtNum(tot.note));
+    // taux par colonne
+    ['C', 'I', 'A'].forEach(function (k) {
+      var tc = C.tauxColonnes(insp.notes, k);
+      for (var l = 0; l < 6; l++) {
+        var key = 'X' + k + l;
+        map[key] = (tc.faits && !(insp.nonEvalue && insp.nonEvalue[k])) ? esc(C.fmtTaux(tc.taux[l])) : esc(D[key]);
+      }
+    });
     // cases cochées
     var counts = { C: R.CENSEUR.length, I: R.IPR_FLAT.length, A: R.AP.length };
     Object.keys(counts).forEach(function (k) {

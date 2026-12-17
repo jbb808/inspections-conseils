@@ -405,10 +405,14 @@
     function majSousTotal() {
       var t = totI(cur);
       var n = crit.length, faits = t['n' + k];
+      var tc = CORE.tauxColonnes(cur.notes, k);
       $('#sousTotal').innerHTML = '<span>Total du volet : ' + CORE.fmtNum(t[k]) + ' / ' + REF.MAX[k] + '</span><span>' + faits + ' / ' + n + ' critères notés</span>' +
-        '<span>Note globale provisoire : ' + (t.nI ? CORE.fmtNum(t.note) + '/20' : '-') + '</span>';
+        '<span>Note globale provisoire : ' + (t.nI ? CORE.fmtNum(t.note) + '/20' : '-') + '</span>' +
+        '<div class="taux-col">' + NIV.map(function (nv, l) { return '<span class="n' + l + '"><b>' + AB[l] + '</b> ' + tc.nombres[l] + ' (' + CORE.fmtTaux(tc.taux[l]) + ')</span>'; }).join('') + '</div>';
       var bt = $('.etapes button[data-e="' + k + '"] .pt');
       if (bt) bt.textContent = (k !== 'I' && cur.nonEvalue[k]) ? 'NE' : CORE.fmtNum(t[k]) + '/' + REF.MAX[k];
+      var bf = $('.etapes button[data-e="fin"]');
+      if (bf && t.nI) { var sp = bf.querySelector('.pt'); if (!sp) { sp = document.createElement('span'); sp.className = 'pt'; bf.appendChild(sp); } sp.textContent = CORE.fmtNum(t.note) + '/20'; }
     }
     majSousTotal();
   }
@@ -495,6 +499,11 @@
       kpi(cur.nonEvalue.C ? 'NE' : CORE.fmtNum(t.C) + '/30', 'Censeur / SG') + kpi(CORE.fmtNum(t.I) + '/99', 'IPR') +
       kpi(cur.nonEvalue.A ? 'NE' : CORE.fmtNum(t.A) + '/6', 'AP') + kpi(CORE.fmtNum(t.total) + '/' + t.maxTotal, 'Total global') +
       kpi(t.nI ? CORE.fmtNum(t.note) + '/20' : '-', 'Note sur 20') + kpi(t.nI ? t.appreciation : '-', 'Appréciation') + '</div>' +
+      '<h3>Taux par colonne</h3><div class="tableau-wrap"><table class="tab"><thead><tr><th>Volet</th>' + NIV.map(function (nv) { return '<th class="num">' + nv + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      [['C', 'Censeur / SG'], ['I', 'IPR'], ['A', 'AP']].map(function (v) {
+        var tc = CORE.tauxColonnes(cur.notes, v[0]);
+        return '<tr><td>' + v[1] + '</td>' + tc.taux.map(function (x, l) { return '<td class="num">' + (tc.faits ? tc.nombres[l] + ' (' + CORE.fmtTaux(x) + ')' : '') + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>' +
       (alertes.length ? '<div class="alerte">' + alertes.map(h).join('<br>') + '</div>' : '<div class="alerte verte">Bulletin complet, prêt à être généré.</div>') +
       '<div class="grille-3">' + champ('dateFait', 'Date de signature (Fait à ' + h(S.cfg.lieu) + ', le…)', 'date') + '</div>' +
       '<div class="actions"><button class="btn" id="btnWord">Télécharger le bulletin Word</button>' +
@@ -1039,7 +1048,7 @@
       '<div class="actions"><button class="btn" id="pSauve">Enregistrer les paramètres</button></div>' +
       '<div class="carte"><h2 style="margin-top:0">Zone sensible</h2><p class="aide">Efface toutes les données de cet appareil. Faites d\'abord une sauvegarde.</p>' +
       '<button class="btn danger" id="pRaz">Effacer toutes les données</button></div>' +
-      '<p class="aide">Version 2.0, fonctionne entièrement hors ligne. Données conservées uniquement sur cet appareil.</p>';
+      '<p class="aide">Version 2.1, fonctionne entièrement hors ligne. Données conservées uniquement sur cet appareil.</p>';
     var logo = c.logo;
     $('#pLogo').onchange = function (ev) {
       var f = ev.target.files[0]; if (!f) return;
@@ -1080,7 +1089,7 @@
   // L'application l'écrit automatiquement après chaque modification.
   var FD = { handle: null, etat: 'aucun', nom: '', derniere: null, timer: null, enCours: false };
   var FS_OK = typeof window.showSaveFilePicker === 'function' && typeof window.showOpenFilePicker === 'function';
-  var CACHE_APP = 'ipr-inspections-v2';
+  var CACHE_APP = 'ipr-inspections-v3';
   var TYPES_FD = [{ description: 'Données Inspections-Conseils', accept: { 'application/json': ['.json'] } }];
 
   function donneesCompletes() {
