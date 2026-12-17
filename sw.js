@@ -1,9 +1,9 @@
 /* Service worker : met l'application en cache pour un usage hors ligne */
-var CACHE = 'ipr-inspections-v3';
+var CACHE = 'ipr-inspections-v4';
 var FICHIERS = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/vendor/jszip.min.js', 'js/vendor/xlsx.full.min.js', 'js/referentiel.js', 'js/core.js', 'js/templates.js', 'js/docgen.js', 'js/db.js', 'js/app.js'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
@@ -16,7 +16,7 @@ self.addEventListener('fetch', function (e) {
   var page = e.request.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname);
   if (page) {
     // page : réseau d'abord (pour recevoir les mises à jour), cache si hors ligne
-    e.respondWith(fetch(e.request).then(function (resp) {
+    e.respondWith(fetch(e.request.url, { cache: 'no-cache' }).then(function (resp) {
       if (resp.ok) { var c2 = resp.clone(); caches.open(CACHE).then(function (c) { c.put('index.html', c2); }); }
       return resp;
     }).catch(function () { return caches.match('index.html'); }));

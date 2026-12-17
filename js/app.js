@@ -1089,7 +1089,7 @@
   // L'application l'écrit automatiquement après chaque modification.
   var FD = { handle: null, etat: 'aucun', nom: '', derniere: null, timer: null, enCours: false };
   var FS_OK = typeof window.showSaveFilePicker === 'function' && typeof window.showOpenFilePicker === 'function';
-  var CACHE_APP = 'ipr-inspections-v3';
+  var CACHE_APP = 'ipr-inspections-v4';
   var TYPES_FD = [{ description: 'Données Inspections-Conseils', accept: { 'application/json': ['.json'] } }];
 
   function donneesCompletes() {
