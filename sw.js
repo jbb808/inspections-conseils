@@ -1,5 +1,5 @@
 /* Service worker : met l'application en cache pour un usage hors ligne */
-var CACHE = 'ipr-inspections-v4';
+var CACHE = 'ipr-inspections-v5';
 var FICHIERS = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/vendor/jszip.min.js', 'js/vendor/xlsx.full.min.js', 'js/referentiel.js', 'js/core.js', 'js/templates.js', 'js/docgen.js', 'js/db.js', 'js/app.js'];
 self.addEventListener('install', function (e) {

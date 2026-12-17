@@ -54,7 +54,7 @@ var CORE = (function () {
     return res;
   }
 
-  /* Taux par colonne (niveau) d'un volet : part des critères notés dans chaque colonne */
+  /* Par colonne (niveau) d'un volet : nombre de cases cochées et somme des points (nombre x valeur) */
   function tauxColonnes(notes, k) {
     var arr = (notes && notes[k]) || [];
     var n = k === 'C' ? R.CENSEUR.length : k === 'I' ? R.IPR_FLAT.length : R.AP.length;
@@ -63,7 +63,7 @@ var CORE = (function () {
       var v = arr[i];
       if (v !== null && v !== undefined && v !== '') { cpt[v]++; faits++; }
     }
-    return { nombres: cpt, faits: faits, taux: cpt.map(function (x) { return faits ? Math.round(x * 1000 / faits) / 10 : 0; }) };
+    return { nombres: cpt, faits: faits, sommes: cpt.map(function (x, l) { return round2(x * R.POINTS[l]); }), taux: cpt.map(function (x) { return faits ? Math.round(x * 1000 / faits) / 10 : 0; }) };
   }
   function fmtTaux(t) { return String(t).replace('.', ',') + ' %'; }
 
