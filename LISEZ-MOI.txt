@@ -1,0 +1,13 @@
+INSPECTIONS-CONSEILS IPR INFORMATIQUE (version 2.0)
+
+LANCER
+- Ordinateur ou clé USB : double-cliquez sur "Lancer Inspections.bat" (ou ouvrez index.html avec Edge ou Chrome).
+  Aucune installation, aucun Internet. La base de données se crée seule au premier lancement.
+- Tablette ou téléphone : ouvrez le lien Web une fois avec Internet, puis "Ajouter à l'écran d'accueil".
+
+DONNÉES
+- Menu "Sauvegarde et stockage" > "Créer un fichier de données" : vos données sont écrites automatiquement
+  dans ce fichier (à placer sur la clé USB). Sur un autre ordinateur : "Ouvrir un fichier de données existant".
+- Sauvegarde manuelle et fusion possibles sur tous les appareils.
+
+Le guide complet est dans "Guide_installation_et_utilisation.docx" et dans le menu "Aide" de l'application.
